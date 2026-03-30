@@ -1,0 +1,7 @@
+{
+  "name": "EJ CAO | The Human Technologist",
+  "description": "A digital atelier showcasing the intersection of humanities, technology, and global exploration.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "Newsreader", serif;
+  --font-label: "Inter", sans-serif;
+  --font-logo: "Playfair Display", serif;
+  --font-cjk: "Noto Serif SC", serif;
+  --font-sans-cjk: "Noto Sans SC", sans-serif;
+  --font-calligraphy: "Ma Shan Zheng", cursive;
+
+  --color-surface: #F9F8F6;
+  --color-outline-variant: #dbc1ba;
+  --color-tertiary-fixed: #91f4e4;
+  --color-surface-container: #f2f1ef;
+  --color-primary-fixed: #ffdbd1;
+  --color-on-primary: #ffffff;
+  --color-tertiary-fixed-dim: #74d7c8;
+  --color-on-tertiary-fixed: #00201c;
+  --color-on-surface: #1b1c1a;
+  --color-on-primary-fixed-variant: #79301b;
+  --color-surface-container-highest: #eae8e5;
+  --color-secondary: #7f5448;
+  --color-surface-container-high: #efeeeb;
+  --color-secondary-fixed-dim: #f2baab;
+  --color-on-primary-container: #fffcff;
+  --color-on-error: #ffffff;
+  --color-on-tertiary-container: #f3fffb;
+  --color-primary-fixed-dim: #ffb5a1;
+  --color-surface-container-low: #f6f5f3;
+  --color-on-secondary-container: #7a4f44;
+  --color-on-primary-fixed: #3b0900;
+  --color-on-background: #1b1c1a;
+  --color-on-secondary: #ffffff;
+  --color-on-error-container: #93000a;
+  --color-error-container: #ffdad6;
+  --color-on-surface-variant: #55433e;
+  --color-primary: #94442e;
+  --color-tertiary-container: #008376;
+  --color-surface-variant: #e4e2df;
+  --color-tertiary: #00685d;
+  --color-surface-bright: #fbfaf8;
+  --color-secondary-fixed: #ffdbd1;
+  --color-error: #ba1a1a;
+  --color-secondary-container: #fec4b5;
+  --color-surface-tint: #974730;
+  --color-surface-container-lowest: #ffffff;
+  --color-outline: #88726d;
+  --color-surface-dim: #dbdad7;
+  --color-on-tertiary: #ffffff;
+  --color-inverse-surface: #30312f;
+  --color-on-tertiary-fixed-variant: #005048;
+  --color-on-secondary-fixed-variant: #643d32;
+  --color-inverse-primary: #ffb5a1;
+  --color-background: #F9F8F6;
+  --color-inverse-on-surface: #f2f0ed;
+  --color-on-secondary-fixed: #31130a;
+  --color-primary-container: #b35c44;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&family=Inter:wght@400;700&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Ma+Shan+Zheng&family=Playfair+Display:ital,wght@1,400;1,700&display=swap');
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface selection:bg-primary-fixed-dim selection:text-on-primary-fixed font-body;
+  }
+}
+
+@layer utilities {
+  .text-shadow-subtle {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .ink-char {
+    font-family: 'Ma Shan Zheng', cursive;
+    background: linear-gradient(180deg, #1b1c1a 0%, #3a3b38 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 1px rgba(0,0,0,0.1));
+    display: inline-block;
+  }
+
+  .scroll-column {
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .scroll-column::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+    border-radius: 1rem;
+  }
+  
+  .scroll-column:hover::before {
+    opacity: 1;
+  }
+
+  .digital-mist {
+    background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10 H90 V90 H10 Z' fill='none' stroke='%2394442e' stroke-width='0.1' stroke-opacity='0.2'/%3E%3Ccircle cx='50' cy='50' r='1' fill='%2394442e' fill-opacity='0.1'/%3E%3C/svg%3E");
+    mask-image: linear-gradient(to bottom, transparent, black, transparent);
+  }
+
+  .product-card {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  
+  .product-card:hover {
+    transform: translateY(-8px);
+  }
+
+  .research-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .research-card:hover {
+    @apply bg-white shadow-[0_10px_30px_-10px_rgba(148,68,46,0.08)] border-outline-variant;
+  }
+  
+  .paper-texture {
+    background-color: #F9F8F6;
+    background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+  }
+}
